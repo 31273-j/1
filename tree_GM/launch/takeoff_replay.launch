@@ -1,0 +1,18 @@
+<launch>
+  <arg name="out"/>
+  <arg name="disparity"/>
+  <!-- 两次均使用现有树林融合入口和安装 TF，只有估计器的这一项参数不同。 -->
+  <include file="$(dirname)/fusion_sim.launch">
+    <arg name="world" value="false"/>
+    <arg name="world_file" value="$(dirname)/../sim/forest/forest.world"/>
+    <arg name="auto_goal" value="false"/>
+    <arg name="rviz" value="false"/>
+  </include>
+  <param name="/ov_msckf/zupt_max_disparity" type="double" value="$(arg disparity)"/>
+  <param name="/ov_msckf/record_timing_filepath" value="$(arg out)/timing.txt"/>
+  <param name="/localization_view/output_dir" value="$(arg out)/localization"/>
+  <param name="/obstacle_depth_view/output_dir" value="$(arg out)/avoidance"/>
+  <node pkg="rosbag" type="record" name="takeoff_replay_record" output="screen"
+        args="--lz4 -O '$(arg out)/estimate.bag' /ov_msckf/poseimu /ov_msckf/odomimu
+              /ov_msckf/session /localization/status /localization/validated_odom"/>
+</launch>

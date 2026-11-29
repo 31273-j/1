@@ -1,0 +1,15 @@
+<launch>
+  <env name="DISABLE_ROS1_EOL_WARNINGS" value="1"/>
+  <env name="LD_LIBRARY_PATH" value="/opt/ros/noetic/lib:/usr/lib/aarch64-linux-gnu"/>
+  <include file="$(find depthai_ros_driver)/launch/camera.launch">
+    <arg name="rectify_rgb" value="false"/>
+    <arg name="camera_model" value="OAK-D-PRO"/>
+    <arg name="params_file" value="/home/nvidia/tree_GM/config/oak_motion.yaml"/>
+  </include>
+  <node pkg="vins" type="vins_node" name="vins_estimator" output="screen" respawn="true" respawn_delay="1.0" args="/home/nvidia/tree_GM/config/oak_stereo.yaml">
+    <param name="opencv_threads" value="2"/>
+    <env name="OMP_NUM_THREADS" value="1"/>
+    <env name="LD_LIBRARY_PATH" value="/home/nvidia/tree_GM/catkin_ws/devel/lib:/opt/ros/noetic/lib:/usr/lib/aarch64-linux-gnu"/>
+  </node>
+  <node pkg="rviz" type="rviz" name="positioning_rviz" args="-d /home/nvidia/tree_GM/config/positioning_light.rviz"/>
+</launch>

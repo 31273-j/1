@@ -1,0 +1,85 @@
+Panels:
+- Class: rviz/Displays
+  Name: Displays
+- Class: rviz/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz/Axes
+    Name: Camera Axes
+    Enabled: true
+    Value: true
+    Reference Frame: oak_right_camera_frame
+    Length: 0.3
+    Radius: 0.01
+  - Class: rviz/PointCloud2
+    Name: Live Obstacle Points
+    Enabled: true
+    Value: true
+    Topic: /obstacles/points
+    Queue Size: 1
+    Decay Time: 0
+    Style: Points
+    Size (Pixels): 3
+    Position Transformer: XYZ
+    Color Transformer: RGB8
+    Selectable: true
+    Alpha: 1
+  - Class: rviz/Image
+    Name: Live Camera
+    Enabled: true
+    Value: true
+    Image Topic: /oak/right/image_rect
+    Transport Hint: raw
+    Queue Size: 1
+    Normalize Range: true
+    Median window: 5
+    Min Value: 0
+    Max Value: 255
+  - Class: rviz/Image
+    Name: Live Depth
+    Enabled: true
+    Value: true
+    Image Topic: /obstacles/depth_color
+    Transport Hint: raw
+    Queue Size: 1
+    Normalize Range: false
+    Median window: 5
+    Min Value: 0
+    Max Value: 255
+  Enabled: true
+  Global Options:
+    Background Color: 20; 23; 30
+    Default Light: true
+    Fixed Frame: oak_right_camera_frame
+    Frame Rate: 20
+  Name: root
+  Tools:
+  - Class: rviz/MoveCamera
+  - Class: rviz/Select
+  - Class: rviz/FocusCamera
+  - Class: rviz/Measure
+  Value: true
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Name: Current View
+      Target Frame: oak_right_camera_frame
+      Distance: 4
+      Focal Point:
+        X: 1.5
+        Y: 0
+        Z: 0
+      Pitch: 0.12
+      Yaw: 3.14
+      Near Clip Distance: 0.01
+      Value: Orbit (rviz)
+    Saved: null
+Window Geometry:
+  Width: 1400
+  Height: 850
+  X: 60
+  Y: 40
+  Hide Left Dock: false
+  Hide Right Dock: true

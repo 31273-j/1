@@ -1,0 +1,111 @@
+{
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "configById": {
+    "3D!simulation": {
+      "followTf": "world",
+      "followMode": "follow-pose",
+      "cameraState": {
+        "distance": 24,
+        "perspective": true,
+        "phi": 45,
+        "thetaOffset": 180,
+        "targetOffset": [
+          -10,
+          0,
+          1
+        ],
+        "near": 0.01,
+        "far": 200
+      },
+      "scene": {
+        "backgroundColor": "#141922"
+      },
+      "topics": {
+        "/map_generator/global_cloud": {
+          "visible": true,
+          "pointSize": 3,
+          "decayTime": 0,
+          "colorMode": "flat",
+          "flatColor": "#8290a3"
+        },
+        "/grid_map/occupancy_inflate": {
+          "visible": true,
+          "pointSize": 3,
+          "decayTime": 0,
+          "colorMode": "flat",
+          "flatColor": "#ffaa28"
+        },
+        "/avoidance/planned_path": {
+          "visible": true,
+          "type": "line",
+          "lineWidth": 0.06,
+          "gradient": [
+            "#ffe632",
+            "#ffe632"
+          ]
+        },
+        "/odom_visualization/path": {
+          "visible": true,
+          "type": "line",
+          "lineWidth": 0.04,
+          "gradient": [
+            "#40e070",
+            "#40e070"
+          ]
+        },
+        "/odom_visualization/pose": {
+          "visible": true,
+          "type": "arrow",
+          "arrowScale": [
+            0.6,
+            0.16,
+            0.16
+          ],
+          "color": "#3399ff"
+        }
+      },
+      "layers": {
+        "ground": {
+          "instanceId": "ground",
+          "layerId": "foxglove.Grid",
+          "label": "1 m",
+          "frameId": "world",
+          "visible": true,
+          "frameLocked": true,
+          "size": 40,
+          "divisions": 40,
+          "lineWidth": 1,
+          "color": "#42516a",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "publish": {
+        "type": "pose",
+        "poseTopic": "/move_base_simple/goal"
+      }
+    },
+    "RawMessages!simPose": {
+      "topicPath": "/odom_visualization/pose",
+      "diffEnabled": false
+    }
+  },
+  "layout": {
+    "direction": "column",
+    "first": "3D!simulation",
+    "second": "RawMessages!simPose",
+    "splitPercentage": 85
+  }
+}

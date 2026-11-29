@@ -1,0 +1,106 @@
+{
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "configById": {
+    "3D!bench": {
+      "followTf": "global",
+      "followMode": "follow-pose",
+      "cameraState": {
+        "distance": 7,
+        "perspective": true,
+        "phi": 60,
+        "thetaOffset": 45,
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "near": 0.01,
+        "far": 200
+      },
+      "scene": {
+        "backgroundColor": "#141922"
+      },
+      "topics": {
+        "/avoidance/occupancy_inflate": {
+          "visible": true,
+          "pointSize": 3,
+          "decayTime": 0,
+          "colorMode": "flat",
+          "flatColor": "#ffaa28"
+        },
+        "/avoidance/planned_path": {
+          "visible": true,
+          "type": "line",
+          "lineWidth": 0.05,
+          "gradient": [
+            "#ffe632",
+            "#ffe632"
+          ]
+        },
+        "/localization/camera_path": {
+          "visible": true,
+          "type": "line",
+          "lineWidth": 0.025,
+          "gradient": [
+            "#40e070",
+            "#40e070"
+          ]
+        },
+        "/localization/camera_pose": {
+          "visible": true,
+          "type": "axis",
+          "axisScale": 0.3
+        }
+      },
+      "layers": {
+        "ground": {
+          "instanceId": "ground",
+          "layerId": "foxglove.Grid",
+          "label": "1 m",
+          "frameId": "global",
+          "visible": true,
+          "frameLocked": true,
+          "size": 40,
+          "divisions": 40,
+          "lineWidth": 1,
+          "color": "#42516a",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Image!metrics": {
+      "imageMode": {
+        "imageTopic": "/localization/dashboard",
+        "synchronize": false
+      }
+    },
+    "RawMessages!avoidancePose": {
+      "topicPath": "/avoidance/odom",
+      "diffEnabled": false
+    }
+  },
+  "layout": {
+    "direction": "row",
+    "first": "3D!bench",
+    "second": {
+      "direction": "column",
+      "first": "Image!metrics",
+      "second": "RawMessages!avoidancePose",
+      "splitPercentage": 78
+    },
+    "splitPercentage": 65
+  }
+}

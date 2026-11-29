@@ -1,0 +1,83 @@
+<launch>
+  <arg name="camera" default="true"/>
+  <arg name="desktop" default="true"/>
+  <arg name="desktop_address" default="0.0.0.0"/>
+  <arg name="rviz" default="false"/>
+  <arg name="auto_goal" default="true"/>
+  <arg name="front_range" default="6.0"/>
+  <arg name="front_half_width" default="1.0"/>
+  <arg name="front_half_height" default="0.65"/>
+  <arg name="static_velocity_constraint" default="true"/>
+  <!-- 仅手持台架融合入口启用；可单独关闭以复核原始估计。 -->
+  <arg name="bench_auto_recovery" default="true"/>
+  <arg name="conservative_visual_updates" default="false"/>
+  <arg name="record" default="false"/>
+  <arg name="record_seconds" default="180"/>
+  <arg name="record_localization" default="false"/>
+  <arg name="localization_record_seconds" default="60"/>
+
+  <include file="$(dirname)/openvins.launch">
+    <arg name="camera" value="$(arg camera)"/>
+    <arg name="rviz" value="false"/>
+    <arg name="publish_validated_odom" value="true"/>
+    <arg name="require_visual_reference" value="false"/>
+    <arg name="conservative_visual_updates" value="$(arg conservative_visual_updates)"/>
+    <arg name="static_velocity_constraint" value="$(arg static_velocity_constraint)"/>
+    <arg name="bench_auto_recovery" value="$(arg bench_auto_recovery)"/>
+    <arg name="record" value="$(arg record_localization)"/>
+    <arg name="record_seconds" value="$(arg localization_record_seconds)"/>
+  </include>
+  <rosparam if="$(arg camera)" param="/oak">
+    stereo_i_align_depth: false
+    stereo_i_board_socket_id: 2
+    stereo_i_width: 640
+    stereo_i_height: 400
+    stereo_i_publish_topic: true
+    stereo_i_max_q_size: 1
+    stereo_i_enable_companding: true
+    stereo_i_extended_disp: false
+    stereo_i_subpixel: true
+    stereo_i_lr_check: true
+  </rosparam>
+  <include file="$(dirname)/obstacle_view.launch">
+    <arg name="camera" value="false"/>
+    <arg name="rviz" value="false"/>
+    <arg name="view_max_depth" value="$(arg front_range)"/>
+  </include>
+  <node pkg="tree_gm_obstacle_view" type="avoidance_inputs.py" name="inputs"
+        ns="fusion" output="screen" required="true">
+    <param name="fusion" value="true"/>
+    <param name="review_routes" value="true"/>
+    <param name="trace_timing" value="$(arg record)" type="bool"/>
+    <param name="auto_goal" value="$(arg auto_goal)" type="bool"/>
+    <param name="front_range" value="$(arg front_range)" type="double"/>
+    <param name="front_half_width" value="$(arg front_half_width)" type="double"/>
+    <param name="front_half_height" value="$(arg front_half_height)" type="double"/>
+  </node>
+  <include file="$(dirname)/avoidance_bench.launch">
+    <arg name="namespace" value="fusion"/>
+    <arg name="bspline_output" value="candidate_bspline"/>
+    <arg name="cloud" value="/fusion/cloud"/>
+    <arg name="odom" value="/fusion/odom"/>
+    <arg name="require_fresh_inputs" value="true"/>
+    <arg name="localization_status_topic" value="/localization/status"/>
+    <arg name="trace_timing" value="$(arg record)"/>
+  </include>
+  <include if="$(arg desktop)" file="$(dirname)/desktop_view.launch">
+    <arg name="start_depth" value="false"/>
+    <arg name="enable_fusion_goal" value="true"/>
+    <arg name="shared_fusion_display" value="true"/>
+    <arg name="camera_topic" value="/oak/rgb/image_raw"/>
+    <arg name="address" value="$(arg desktop_address)"/>
+  </include>
+  <node pkg="tree_gm_obstacle_view" type="fusion_rviz.py" name="fusion_rviz_data" output="screen"/>
+  <include if="$(arg rviz)" file="$(dirname)/fusion_rviz.launch">
+    <arg name="start_data" value="false"/>
+  </include>
+  <!-- 同时记录 RViz 原始选点和转发后的规划目标，定位目标在哪一段中断。 -->
+  <node if="$(arg record)" pkg="rosbag" type="record" name="fusion_capture" output="screen"
+        args="--lz4 --duration=$(arg record_seconds) -o $(dirname)/../output/avoidance/fusion-test
+              /obstacles/status /fusion/input_timing /fusion/planner/timing /fusion/cloud /fusion/odom
+              /fusion/rviz_goal /fusion/goal /fusion/candidate_bspline /fusion/planner/route_rejected /fusion/bspline /fusion/planned_path /fusion/rviz_route /fusion/rviz_route_history /fusion/planner/start_occupied /localization/status
+              /localization/visual_quality /ov_msckf/poseimu /ov_msckf/odomimu /ov_msckf/localization_fault"/>
+</launch>

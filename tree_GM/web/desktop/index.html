@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>摄像机定位与避障 · 实时观测</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">JETSON → 当前电脑</span><h1>定位与避障 · 实时观测</h1></div>
+    <div class="connection"><span id="link-dot" class="dot"></span><strong id="link-state">连接中</strong>
+      <small id="link-detail">正在读取板子的数据</small></div>
+  </header>
+  <div id="notice" role="status">等待真实数据。灰色深度区域表示没有可用测距。</div>
+  <main>
+    <aside class="media">
+      <section class="card"><div class="card-head"><h2>实时相机</h2><span id="camera-age">等待图像</span></div>
+        <div class="image-box"><img id="camera" alt="实时相机画面"><span id="camera-empty">等待相机程序</span></div>
+      </section>
+      <section class="card"><div class="card-head"><h2>彩色深度</h2><span id="depth-age">等待深度</span></div>
+        <div class="image-box"><img id="depth" alt="实时彩色深度图"><span id="depth-empty">等待深度程序</span></div>
+        <div class="legend"><i></i><div><span id="depth-near">近 0.22 m</span><span id="depth-far">远 4.0 m</span></div></div>
+        <p id="depth-coverage" class="hint">灰色包括超出显示范围和无可用深度的区域。</p>
+      </section>
+    </aside>
+    <section class="card scene-card">
+      <div class="card-head"><h2 id="scene-title">定位与避障</h2><span id="frame-name">相机坐标</span></div>
+      <div class="tools">
+        <button data-view="front">正面</button><button data-view="top">俯视</button>
+        <button data-view="orbit">斜视</button><button id="fit">查看全部</button>
+        <button id="pick-goal" aria-pressed="false">选择规划目标</button>
+        <label>点大小 <input id="point-size" aria-label="点大小" type="range" min="1" max="7" value="3"></label>
+      </div>
+      <div id="goal-message" role="status" hidden></div>
+      <div id="scene"><canvas id="cloud" aria-label="实时三维点云与路线"></canvas>
+        <div id="scene-message">等待真实点云</div>
+        <div class="axis-note">X 前 / 红　Y 左 / 绿　Z 上 / 蓝<br>参考网格 1 米</div>
+        <div class="interaction-note">左键拖动旋转 · 右键拖动平移 · 滚轮缩放</div>
+      </div>
+      <div class="scene-footer"><span id="point-count">0 点</span>
+        <span id="path-key">蓝线 运动轨迹 · 红点 障碍 · 绿虚线 当前通路</span><span id="render-info">本机 WebGL 渲染</span></div>
+    </section>
+    <aside class="inspector">
+      <details class="card"><summary class="card-head">数据与传输</summary>
+        <dl id="health"></dl>
+        <p class="hint">采集帧龄在板子时钟下计算。传输耗时单独显示，不依赖 Windows 与板子的时钟同步。</p>
+      </details>
+      <section class="card"><div class="card-head"><h2>摄像机位移与姿态</h2></div>
+        <div id="pose-metrics" class="readings">等待定位输出</div>
+      </section>
+      <details class="card"><summary class="card-head">静止漂移测量</summary>
+        <div id="stationary" class="readings">固定相机后开始采样</div>
+        <div class="service-buttons"><button data-service="stationary/start">开始静止采样</button>
+          <button data-service="stationary/finish">结束采样</button>
+          <button data-service="reference/reset">重设观察原点</button></div>
+        <p class="hint">重设原点清除观察轨迹。静止采样需要相机实际固定，结果保存在板子上。</p>
+      </details>
+    </aside>
+  </main>
+  <footer>Jetson 负责传感器、定位与规划；当前电脑负责三维渲染。显示使用算法的 ROS 输出，图像和点云保留采集时间戳。更新界面后刷新此页即可。</footer>
+  <script type="module" src="/view.js"></script>
+</body>
+</html>

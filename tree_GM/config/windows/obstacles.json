@@ -1,0 +1,70 @@
+{
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "configById": {
+    "Image!camera": {
+      "imageMode": {
+        "imageTopic": "/oak/right/image_rect",
+        "synchronize": false
+      }
+    },
+    "Image!depth": {
+      "imageMode": {
+        "imageTopic": "/obstacles/depth_color",
+        "synchronize": false
+      }
+    },
+    "3D!obstacles": {
+      "followTf": "oak_right_camera_frame",
+      "followMode": "follow-pose",
+      "cameraState": {
+        "distance": 4,
+        "perspective": true,
+        "phi": 80,
+        "thetaOffset": 180,
+        "targetOffset": [
+          1.5,
+          0,
+          0
+        ],
+        "near": 0.01,
+        "far": 200
+      },
+      "scene": {
+        "backgroundColor": "#141922"
+      },
+      "topics": {
+        "/obstacles/points": {
+          "visible": true,
+          "pointSize": 3,
+          "decayTime": 0,
+          "colorMode": "rgb",
+          "colorField": "rgb"
+        }
+      }
+    },
+    "RawMessages!health": {
+      "topicPath": "/obstacles/status",
+      "diffEnabled": false
+    }
+  },
+  "layout": {
+    "direction": "row",
+    "first": {
+      "direction": "column",
+      "first": "Image!camera",
+      "second": "Image!depth",
+      "splitPercentage": 48
+    },
+    "second": {
+      "direction": "column",
+      "first": "3D!obstacles",
+      "second": "RawMessages!health",
+      "splitPercentage": 80
+    },
+    "splitPercentage": 38
+  }
+}

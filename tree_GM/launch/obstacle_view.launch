@@ -1,0 +1,25 @@
+<launch>
+  <arg name="camera" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="view_max_depth" default="4.0"/>
+  <env name="DISABLE_ROS1_EOL_WARNINGS" value="1"/>
+  <env name="LD_LIBRARY_PATH" value="/opt/ros/noetic/lib:/usr/lib/aarch64-linux-gnu"/>
+
+  <include if="$(arg camera)" file="$(find depthai_ros_driver)/launch/camera.launch">
+    <arg name="camera_model" value="OAK-D-PRO"/>
+    <arg name="rectify_rgb" value="false"/>
+    <arg name="params_file" value="$(dirname)/../config/oak_obstacle_view.yaml"/>
+  </include>
+
+  <node pkg="tree_gm_obstacle_view" type="depth_view.py" name="obstacle_depth_view"
+        output="screen" required="true">
+    <param name="min_depth" value="0.22"/>
+    <param name="max_depth" value="4.0"/>
+    <param name="view_max_depth" value="$(arg view_max_depth)" type="double"/>
+    <param name="cloud_stride" value="2"/>
+    <param name="output_dir" value="$(dirname)/../output/avoidance"/>
+  </node>
+
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="obstacle_view_rviz"
+        args="-d $(dirname)/../config/obstacle_view.rviz"/>
+</launch>

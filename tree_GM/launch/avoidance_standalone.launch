@@ -1,0 +1,28 @@
+<launch>
+  <arg name="rviz" default="true"/>
+  <env name="DISABLE_ROS1_EOL_WARNINGS" value="1"/>
+
+  <!-- Reuse the existing planner, map, local sensing, controller and dynamics. -->
+  <include file="$(find ego_planner)/launch/run_in_sim.launch"/>
+
+  <!-- Match the conservative speed limits used by the ground bench. -->
+  <param name="ego_planner_node/manager/max_vel" value="0.6"/>
+  <param name="ego_planner_node/manager/max_acc" value="0.6"/>
+  <param name="ego_planner_node/optimization/max_vel" value="0.6"/>
+  <param name="ego_planner_node/optimization/max_acc" value="0.6"/>
+  <param name="ego_planner_node/bspline/limit_vel" value="0.6"/>
+  <param name="ego_planner_node/bspline/limit_acc" value="0.6"/>
+  <param name="ego_planner_node/grid_map/obstacles_inflation" value="0.25"/>
+  <param name="odom_visualization/color/r" value="0.2"/>
+  <param name="odom_visualization/color/g" value="0.6"/>
+  <param name="odom_visualization/color/b" value="1.0"/>
+
+  <node pkg="tree_gm_obstacle_view" type="tree_gm_trajectory_view" name="avoidance_trajectory_view" output="screen">
+    <param name="frame_id" value="world"/>
+    <remap from="~bspline" to="/planning/bspline"/>
+    <remap from="~path" to="/avoidance/planned_path"/>
+  </node>
+
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="avoidance_standalone_rviz"
+        args="-d $(dirname)/../config/avoidance_standalone.rviz"/>
+</launch>

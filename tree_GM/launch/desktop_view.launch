@@ -1,0 +1,26 @@
+<launch>
+  <arg name="camera" default="true"/>
+  <arg name="start_depth" default="true"/>
+  <arg name="address" default="0.0.0.0"/>
+  <arg name="port" default="8080"/>
+  <arg name="max_fps" default="10"/>
+  <arg name="enable_fusion_goal" default="false"/>
+  <arg name="shared_fusion_display" default="false"/>
+  <arg name="camera_topic" default="/oak/right/image_rect"/>
+  <env name="LD_LIBRARY_PATH" value="/opt/ros/noetic/lib:/usr/lib/aarch64-linux-gnu"/>
+  <include if="$(arg start_depth)" file="$(dirname)/obstacle_view.launch">
+    <arg name="camera" value="$(arg camera)"/>
+    <arg name="rviz" value="false"/>
+  </include>
+  <node pkg="tree_gm_obstacle_view" type="desktop_view.py" name="desktop_view"
+        output="screen" required="true">
+    <param name="address" value="$(arg address)"/>
+    <param name="port" value="$(arg port)" type="int"/>
+    <param name="max_fps" value="$(arg max_fps)" type="double"/>
+    <param name="enable_fusion_goal" value="$(arg enable_fusion_goal)" type="bool"/>
+    <param name="shared_fusion_display" value="$(arg shared_fusion_display)" type="bool"/>
+    <param name="camera_topic" value="$(arg camera_topic)"/>
+    <param name="web_root" value="$(dirname)/../web/desktop"/>
+    <param name="output_dir" value="$(dirname)/../output/avoidance"/>
+  </node>
+</launch>

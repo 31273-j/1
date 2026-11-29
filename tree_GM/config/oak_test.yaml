@@ -1,0 +1,14 @@
+/oak:
+  camera_i_enable_imu: true
+  camera_i_enable_ir: false
+  camera_i_nn_type: none
+  camera_i_pipeline_type: RGBD
+  camera_i_usb_speed: SUPER
+  stereo_i_fps: 15.0
+  rgb_i_fps: 15.0
+  stereo_i_left_rect_publish_topic: true
+  stereo_i_right_rect_publish_topic: true
+  left_i_resolution: 400P
+  right_i_resolution: 400P
+  left_i_fps: 20.0
+  right_i_fps: 20.0

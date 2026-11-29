@@ -1,0 +1,6 @@
+<launch>
+  <arg name="start_data" default="true"/>
+  <node if="$(arg start_data)" pkg="tree_gm_obstacle_view" type="fusion_rviz.py" name="fusion_rviz_data" output="screen"/>
+  <node pkg="rviz" type="rviz" name="fusion_rviz" output="screen"
+        args="-d $(dirname)/../config/fusion.rviz"/>
+</launch>

@@ -1,0 +1,35 @@
+<launch>
+  <arg name="odom" default="/avoidance/odom"/>
+  <arg name="cloud" default="/avoidance/cloud"/>
+  <arg name="namespace" default="avoidance"/>
+  <arg name="bspline_output" default="bspline"/>
+  <arg name="require_fresh_inputs" default="false"/>
+  <arg name="trace_timing" default="false"/>
+  <arg name="localization_status_topic" default=""/>
+  <group ns="$(arg namespace)">
+    <node pkg="ego_planner" type="ego_planner_node" name="planner" output="screen" required="true">
+      <rosparam command="load" file="$(dirname)/../config/avoidance_bench.yaml"/>
+      <param name="fsm/require_fresh_inputs" value="$(arg require_fresh_inputs)" type="bool"/>
+      <param name="fsm/trace_timing" value="$(arg trace_timing)" type="bool"/>
+      <param name="fsm/localization_status_topic" value="$(arg localization_status_topic)" type="str"/>
+      <remap from="/odom_world" to="$(arg odom)"/>
+      <remap from="/grid_map/odom" to="$(arg odom)"/>
+      <remap from="/grid_map/cloud" to="$(arg cloud)"/>
+      <remap from="/grid_map/depth" to="unused_depth"/>
+      <remap from="/grid_map/pose" to="unused_pose"/>
+      <remap from="/grid_map/occupancy" to="occupancy"/>
+      <remap from="/grid_map/occupancy_inflate" to="occupancy_inflate"/>
+      <remap from="/grid_map/unknown" to="unknown"/>
+      <remap from="/waypoint_generator/waypoints" to="goal"/>
+      <remap from="/planning/bspline" to="$(arg bspline_output)"/>
+      <remap from="/planning/data_display" to="data_display"/>
+    </node>
+  </group>
+  <group ns="$(arg namespace)">
+    <node pkg="tree_gm_obstacle_view" type="tree_gm_trajectory_view" name="trajectory_view" output="screen">
+      <param name="frame_id" value="global"/>
+      <remap from="~bspline" to="/$(arg namespace)/bspline"/>
+      <remap from="~path" to="/$(arg namespace)/planned_path"/>
+    </node>
+  </group>
+</launch>

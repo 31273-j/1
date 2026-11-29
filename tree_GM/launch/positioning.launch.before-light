@@ -1,0 +1,11 @@
+<launch>
+  <env name="LD_LIBRARY_PATH" value="/opt/ros/noetic/lib:/usr/lib/aarch64-linux-gnu"/>
+  <include file="$(find depthai_ros_driver)/launch/camera.launch">
+    <arg name="camera_model" value="OAK-D-PRO"/>
+    <arg name="params_file" value="/home/nvidia/tree_GM/config/oak_test.yaml"/>
+  </include>
+  <node pkg="vins" type="vins_node" name="vins_estimator" output="screen" args="/home/nvidia/tree_GM/config/oak_stereo.yaml">
+    <env name="LD_LIBRARY_PATH" value="/home/nvidia/tree_GM/catkin_ws/devel/lib:/opt/ros/noetic/lib:/usr/lib/aarch64-linux-gnu"/>
+  </node>
+  <node pkg="rviz" type="rviz" name="positioning_rviz" args="-d /home/nvidia/tree_GM/config/positioning.rviz"/>
+</launch>

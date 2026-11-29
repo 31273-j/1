@@ -1,0 +1,46 @@
+/oak:
+  camera_i_pipeline_type: RGBD
+  camera_i_nn_type: none
+  camera_i_enable_imu: false
+  camera_i_enable_ir: true
+  camera_i_laser_dot_brightness: 300.0
+  camera_i_floodlight_brightness: 0.0
+  camera_i_usb_speed: SUPER
+  stereo_i_fps: 20.0
+  # Bound host queues so slow display consumers do not accumulate old frames.
+  stereo_i_max_q_size: 1
+  left_i_max_q_size: 1
+  right_i_max_q_size: 1
+  rgb_i_max_q_size: 1
+  stereo_i_align_depth: false
+  # Unaligned depth uses right mono camera (CAM_C), including its calibration.
+  stereo_i_board_socket_id: 2
+  stereo_i_width: 640
+  stereo_i_height: 400
+  stereo_i_publish_topic: true
+  stereo_i_right_rect_publish_topic: true
+  # Companding extends the near disparity search while retaining subpixel precision.
+  stereo_i_enable_companding: true
+  stereo_i_extended_disp: false
+  stereo_i_subpixel: true
+  stereo_i_subpixel_fractional_bits: 3
+  stereo_i_lr_check: true
+  stereo_i_lrc_threshold: 5
+  stereo_i_stereo_conf_threshold: 200
+  stereo_i_depth_filter_size: 5
+  stereo_i_enable_speckle_filter: true
+  stereo_i_speckle_filter_speckle_range: 50
+  stereo_i_enable_spatial_filter: true
+  stereo_i_spatial_filter_hole_filling_radius: 0
+  stereo_i_spatial_filter_alpha: 0.5
+  stereo_i_spatial_filter_delta: 20
+  stereo_i_spatial_filter_iterations: 1
+  stereo_i_enable_temporal_filter: true
+  stereo_i_temporal_filter_alpha: 0.65
+  stereo_i_temporal_filter_delta: 10
+  stereo_i_temporal_filter_persistency: PERSISTENCY_OFF
+  left_i_resolution: 400P
+  right_i_resolution: 400P
+  left_i_fps: 20.0
+  right_i_fps: 20.0
+  rgb_i_fps: 15.0

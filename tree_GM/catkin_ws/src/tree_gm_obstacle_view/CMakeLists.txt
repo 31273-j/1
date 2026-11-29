@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(tree_gm_obstacle_view)
+find_package(catkin REQUIRED COMPONENTS rospy sensor_msgs std_msgs nav_msgs geometry_msgs std_srvs tf tf2_ros roscpp ego_planner bspline_opt)
+find_package(Eigen3 REQUIRED)
+catkin_package()
+add_executable(tree_gm_trajectory_view src/trajectory_view.cpp)
+target_compile_features(tree_gm_trajectory_view PRIVATE cxx_std_14)
+target_include_directories(tree_gm_trajectory_view SYSTEM PRIVATE ${catkin_INCLUDE_DIRS})
+target_link_libraries(tree_gm_trajectory_view ${catkin_LIBRARIES} Eigen3::Eigen)
+add_dependencies(tree_gm_trajectory_view ${catkin_EXPORTED_TARGETS})
+install(TARGETS tree_gm_trajectory_view RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
+catkin_install_python(PROGRAMS scripts/depth_view.py scripts/localization_view.py scripts/desktop_view.py scripts/stereo_quality.py scripts/avoidance_inputs.py scripts/fusion_rviz.py
+  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})

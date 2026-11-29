@@ -1,0 +1,170 @@
+Panels:
+- Class: rviz/Displays
+  Name: Displays
+- Class: rviz/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz/Grid
+    Name: Grid (1 m)
+    Enabled: true
+    Value: true
+    Cell Size: 1
+    Plane Cell Count: 14
+    Plane: XY
+    Reference Frame: <Fixed Frame>
+    Alpha: 0.35
+  - Class: rviz/Axes
+    # 与定位面板共用右目机身坐标，红 X 朝前、绿 Y 朝左、蓝 Z 朝上。
+    Name: Camera body axes (X forward, Y left, Z up)
+    Enabled: true
+    Value: true
+    Reference Frame: localization_camera
+    Length: 0.5
+    Radius: 0.02
+  - Class: rviz/Axes
+    Name: Raw IMU origin (imu)
+    Enabled: false
+    Value: false
+    Reference Frame: imu
+    Length: 0.22
+    Radius: 0.012
+  # 使用同一条 OpenVINS TF 链的右目光学原点，便于直接比较原始估计。
+  - Class: rviz/Axes
+    Name: Raw right optical origin (cam1)
+    Enabled: false
+    Value: false
+    Reference Frame: cam1
+    Length: 0.5
+    Radius: 0.02
+  - Class: rviz/PointCloud2
+    Name: Forward corridor obstacles
+    Enabled: true
+    Value: true
+    Topic: /fusion/rviz_cloud
+    Position Transformer: XYZ
+    Color Transformer: RGB8
+    Alpha: 1
+    Style: Points
+    Size (Pixels): 4
+    Decay Time: 0
+    Queue Size: 2
+    Use Fixed Frame: true
+  - Class: rviz/PointCloud2
+    Name: EGO obstacle safety margin
+    Enabled: false
+    Value: false
+    Topic: /fusion/occupancy_inflate
+    Position Transformer: XYZ
+    Color Transformer: FlatColor
+    Color: 255; 170; 75
+    Alpha: 0.55
+    Style: Squares
+    Size (m): 0.12
+    Queue Size: 1
+  - Class: rviz/Marker
+    Name: EGO planned route
+    Enabled: true
+    Value: true
+    Marker Topic: /fusion/rviz_route
+    Queue Size: 2
+  # 灰色虚线固定在上一条有效路线的世界坐标，规划状态面板同时标明暂停。
+  - Class: rviz/Marker
+    Name: Last route (paused)
+    Enabled: true
+    Value: true
+    Marker Topic: /fusion/rviz_route_history
+    Queue Size: 2
+  - Class: rviz/Path
+    Name: Camera trajectory
+    Enabled: true
+    Value: true
+    Topic: /localization/camera_path
+    Buffer Length: 1
+    Color: 90; 155; 230
+    Alpha: 0.85
+    Line Style: Lines
+    Pose Style: None
+  - Class: rviz/Image
+    Name: Live color camera
+    Enabled: true
+    Value: true
+    Image Topic: /oak/rgb/image_raw
+    Queue Size: 1
+    Transport Hint: raw
+  - Class: rviz/Image
+    Name: Live depth (camera frame)
+    Enabled: true
+    Value: true
+    Image Topic: /obstacles/depth_color
+    Queue Size: 1
+    Transport Hint: raw
+  - Class: rviz/Image
+    Name: Planning status
+    Enabled: true
+    Value: true
+    Image Topic: /fusion/rviz_status
+    Queue Size: 1
+    Transport Hint: raw
+  - Class: rviz/Image
+    Name: Localization status
+    Enabled: true
+    Value: true
+    Image Topic: /localization/dashboard
+    Queue Size: 1
+    Transport Hint: raw
+  Enabled: true
+  Global Options:
+    Background Color: 18; 24; 33
+    Default Light: true
+    Fixed Frame: global
+    Frame Rate: 20
+  Name: root
+  Tools:
+  - Class: rviz/MoveCamera
+  - Class: rviz/Select
+  - Class: rviz/FocusCamera
+  - Class: rviz/Measure
+  - Class: rviz/SetGoal
+    Topic: /fusion/rviz_goal
+  Value: true
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Name: Current View
+      Distance: 7.5
+      Focal Point: {X: 1.8, Y: 0, Z: 0}
+      Pitch: 0.65
+      Yaw: 3.14
+      Target Frame: localization_origin
+      Near Clip Distance: 0.01
+    Saved:
+    - Class: rviz/TopDownOrtho
+      Name: Top
+      Target Frame: <Fixed Frame>
+      Scale: 80
+      X: 1.7
+      Y: 0
+      Angle: 0
+    - Class: rviz/Orbit
+      Name: Front
+      Distance: 6
+      Focal Point: {X: 1.2, Y: 0, Z: 0}
+      Pitch: 0.05
+      Yaw: 3.14
+      Target Frame: localization_origin
+    - Class: rviz/Orbit
+      Name: Side
+      Distance: 6.5
+      Focal Point: {X: 1.2, Y: 0, Z: 0}
+      Pitch: 0.05
+      Yaw: 4.71
+      Target Frame: localization_origin
+Window Geometry:
+  Height: 820
+  Width: 1280
+  X: 40
+  Y: 35
+  Hide Left Dock: false
+  Hide Right Dock: false

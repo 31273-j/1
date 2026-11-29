@@ -1,0 +1,71 @@
+<launch>
+  <!-- 支持 Gazebo 在容器、原融合程序在板端，共用仿真专用 ROS master。 -->
+  <arg name="world" default="true"/>
+  <arg name="world_file" default="$(dirname)/../sim/two_poles.world"/>
+  <arg name="forest" value="$(eval arg('world_file').split('/')[-1] == 'forest.world')"/>
+  <arg name="forest_passage" default="false"/>
+  <arg name="fusion" default="true"/>
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="false"/>
+  <arg name="ground_bag" default=""/>
+  <arg name="takeoff_bag" default=""/>
+  <arg name="auto_goal" default="true"/>
+  <param name="/use_sim_time" value="true"/>
+
+  <group if="$(arg world)">
+    <node pkg="gazebo_ros" type="gzserver" name="gazebo" required="true"
+          args="--lockstep '$(arg world_file)'" output="screen"/>
+    <!-- 树林从原航向左侧进入：整机绕世界 Z 轴左转 90°，前置相机随机头转动。
+         双杆场景仍从原航向起飞，正对两杆。 -->
+    <arg name="spawn_yaw" value="$(eval 1.5707963267948966 if arg('forest') else 0.0)"/>
+    <!-- 普通穿林从林中起飞，前向能看见两棵真树；位置仅交给 Gazebo，不交给规划器。 -->
+    <arg name="spawn_x" value="$(eval 1.496 if arg('forest') and arg('forest_passage') else 0.)"/>
+    <arg name="spawn_y" value="$(eval 9.456 if arg('forest') and arg('forest_passage') else 0.)"/>
+    <!-- 显式读取本项目的机体文件，避免 ROS 路径插件屏蔽 GAZEBO_MODEL_PATH 后找不到飞机。 -->
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_sim_quad" output="screen"
+          args="-sdf -file $(dirname)/../sim/models/tree_gm_quad/model.sdf -model tree_gm_quad -x $(arg spawn_x) -y $(arg spawn_y) -z 0.08 -Y $(arg spawn_yaw)"/>
+    <node if="$(arg gui)" pkg="gazebo_ros" type="gzclient" name="gazebo_gui"/>
+  </group>
+
+  <group if="$(arg fusion)">
+    <!-- /clock 提供仿真时间。model_states 没有消息头，后续按包内接收时刻对齐机体位置和速度。 -->
+    <node if="$(eval arg('ground_bag') != '')" pkg="rosbag" type="record" name="sim_ground_record"
+          output="screen" args="--lz4 --duration=10 -O '$(arg ground_bag)'
+            /clock /gazebo/model_states /oak/imu/data /oak/left/image_rect /oak/right/image_rect
+            /localization/status /ov_msckf/poseimu"/>
+    <!-- 起飞诊断同时录原始深度、显示图和处理状态；定位无效时仍能单独核实深度链路。 -->
+    <node if="$(eval arg('takeoff_bag') != '')" pkg="rosbag" type="record" name="sim_takeoff_record"
+          output="screen" args="--lz4 -O '$(arg takeoff_bag)'
+            /clock /sim/body_truth /oak/imu/data /oak/left/image_rect /oak/right/image_rect
+            /oak/left/camera_info /oak/right/camera_info /oak/stereo/image_raw /obstacles/depth_color /obstacles/status
+            /localization/status /localization/visual_quality /localization/validated_odom
+            /ov_msckf/poseimu /ov_msckf/odomimu /fusion/goal /fusion/planned_path /tf_static"/>
+    <!-- 与项目标定使用同一个刚体变换。Gazebo 给图像标记光学帧，定位显示使用相机机身帧。 -->
+    <arg name="imu_to_camera_q" value="0.707382809858 -0.000310036386 -0.706824168147 0.003009903348"/>
+    <arg name="body_to_optical_q" value="-0.5 0.5 -0.5 0.5"/>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="sim_left_mount"
+          args="-0.000502848610 -0.075686705840 -0.007646614060 $(arg imu_to_camera_q) oak_imu_frame oak_left_camera_frame"/>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="sim_right_mount"
+          args="-0.000790 -0.000445 -0.008 $(arg imu_to_camera_q) oak_imu_frame oak_right_camera_frame"/>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="sim_left_optical"
+          args="0 0 0 $(arg body_to_optical_q) oak_left_camera_frame oak_left_camera_optical_frame"/>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="sim_right_optical"
+          args="0 0 0 $(arg body_to_optical_q) oak_right_camera_frame oak_right_camera_optical_frame"/>
+
+    <!-- 仿真深度相机与右目共用光学坐标和投影参数，使用右目实际发布的标定来投影深度图。 -->
+    <remap from="/oak/stereo/camera_info" to="/oak/right/camera_info"/>
+    <include file="$(dirname)/fusion.launch">
+      <arg name="camera" value="false"/>
+      <arg name="auto_goal" value="$(arg auto_goal)"/>
+      <arg name="desktop" value="false"/>
+      <arg name="rviz" value="$(arg rviz)"/>
+    </include>
+    <!-- 地图以定位原点为中心。树林任务前进 16 米，每侧 20 米给终点和局部绕行留出范围。 -->
+    <group if="$(eval arg('forest') and not arg('forest_passage'))" ns="/fusion/planner/grid_map">
+      <param name="map_size_x" value="40.0"/>
+      <param name="map_size_y" value="40.0"/>
+    </group>
+    <param name="/obstacle_depth_view/output_dir" value="$(dirname)/../output/simulation/avoidance"/>
+    <param name="/localization_view/output_dir" value="$(dirname)/../output/simulation/localization"/>
+  </group>
+</launch>

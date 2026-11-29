@@ -1,0 +1,19 @@
+# 各设备自行构建，运行数据保留在本机。
+**/build/
+**/devel/
+**/install/
+**/__pycache__/
+*.pyc
+*.pyo
+*.log
+*.bag
+*.bag.active
+/output/*
+!/output/diagnosis/
+/output/diagnosis/*
+!/output/diagnosis/ros-wired-test/
+/output/diagnosis/ros-wired-test/*
+!/output/diagnosis/ros-wired-test/*.py
+!/output/diagnosis/ros-wired-test/*.sh
+!/output/diagnosis/ros-wired-test/*.md
+!/output/diagnosis/configure-windows-ethernet.sh

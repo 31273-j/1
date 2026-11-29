@@ -1,0 +1,71 @@
+<launch>
+  <arg name="camera" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="desktop" default="false"/>
+  <arg name="metrics" default="true"/>
+  <arg name="publish_validated_odom" default="false"/>
+  <arg name="require_visual_reference" default="false"/>
+  <arg name="conservative_visual_updates" default="false"/>
+  <arg name="stationary_seconds" default="60.0"/>
+  <arg name="max_observed_speed_mps" default="3.0"/>
+  <arg name="stationary_updates" default="false"/>
+  <arg name="static_velocity_constraint" default="false"/>
+  <arg name="bench_auto_recovery" default="false"/>
+  <arg name="record" default="false"/>
+  <arg name="record_seconds" default="180"/>
+  <env name="DISABLE_ROS1_EOL_WARNINGS" value="1"/>
+  <env name="LD_LIBRARY_PATH" value="/opt/ros/noetic/lib:/usr/lib/aarch64-linux-gnu"/>
+  <include if="$(arg camera)" file="$(find depthai_ros_driver)/launch/camera.launch">
+    <arg name="camera_model" value="OAK-D-PRO"/>
+    <arg name="rectify_rgb" value="false"/>
+    <arg name="params_file" value="/home/nvidia/tree_GM/config/oak_openvins.yaml"/>
+  </include>
+  <node name="ov_msckf" pkg="ov_msckf" type="run_subscribe_msckf" output="screen"
+        respawn="$(arg bench_auto_recovery)" respawn_delay="0.3">
+    <param name="bench_auto_recovery" value="$(arg bench_auto_recovery)" type="bool"/>
+    <param name="bench_restart_seen" value="false" type="bool"/>
+    <param name="config_path" value="/home/nvidia/tree_GM/config/openvins/estimator_config.yaml"/>
+    <param name="publish_global_to_imu_tf" value="true"/>
+    <!-- 融合启动时显式恢复 YAML 的起步前零速判定，避免复用 ROS master 时沿用旧值；
+         只有主动开启 stationary_updates 的静止试验才允许运动后继续做零速更新。 -->
+    <param if="$(eval arg('stationary_updates') or arg('static_velocity_constraint'))"
+           name="zupt_only_at_beginning" value="$(eval not arg('stationary_updates'))" type="bool"/>
+    <param if="$(arg static_velocity_constraint)" name="zupt_static_velocity_sigma" value="0.03" type="double"/>
+    <param if="$(arg conservative_visual_updates)" name="up_msckf_sigma_px" value="2.0" type="double"/>
+    <param if="$(arg conservative_visual_updates)" name="up_slam_sigma_px" value="2.0" type="double"/>
+    <param if="$(arg conservative_visual_updates)" name="up_msckf_chi2_multipler" value="0.55" type="double"/>
+    <param if="$(arg conservative_visual_updates)" name="up_slam_chi2_multipler" value="0.55" type="double"/>
+    <!-- 仅在录取原始数据时保存逐阶段修正，按 CSV 的相机/IMU 采集时间和此轮 bag 对齐。 -->
+    <env if="$(arg record)" name="OPENVINS_UPDATE_TRACE_DIR" value="$(dirname)/../output/openvins"/>
+    <env name="OMP_NUM_THREADS" value="1"/>
+    <env name="LD_LIBRARY_PATH" value="/home/nvidia/tree_GM/openvins_ws/devel/lib:/home/nvidia/tree_GM/catkin_ws/devel/lib:/opt/ros/noetic/lib:/usr/lib/aarch64-linux-gnu"/>
+  </node>
+  <node if="$(arg metrics)" pkg="tree_gm_obstacle_view" type="localization_view.py" name="localization_view" output="screen">
+    <param name="bench_auto_recovery" value="$(arg bench_auto_recovery)" type="bool"/>
+    <param name="stereo_chain" value="$(dirname)/../config/openvins/kalibr_imucam_chain.yaml"/>
+    <param name="camera_frame" value="oak_right_camera_frame"/>
+    <param name="publish_validated_odom" value="$(arg publish_validated_odom)" type="bool"/>
+    <param name="require_visual_reference" value="$(arg require_visual_reference)" type="bool"/>
+    <param name="stationary_seconds" value="$(arg stationary_seconds)"/>
+    <param name="max_observed_speed_mps" value="$(arg max_observed_speed_mps)" type="double"/>
+    <param name="output_dir" value="$(dirname)/../output/localization"/>
+  </node>
+  <node if="$(arg metrics)" pkg="tree_gm_obstacle_view" type="stereo_quality.py" name="stereo_quality" output="screen"/>
+  <group if="$(arg metrics)">
+    <node if="$(arg rviz)" pkg="rviz" type="rviz" name="openvins_rviz"
+          args="-d /home/nvidia/tree_GM/config/localization.rviz"/>
+  </group>
+  <group unless="$(arg metrics)">
+    <node if="$(arg rviz)" pkg="rviz" type="rviz" name="openvins_rviz" args="-d /home/nvidia/tree_GM/config/openvins.rviz"/>
+  </group>
+  <include if="$(arg desktop)" file="$(dirname)/desktop_view.launch">
+    <arg name="start_depth" value="false"/>
+  </include>
+  <!-- loop_feats 含估计器的特征 ID、图像坐标和相机采集时刻；TF 保留发布者信息供回放核对。 -->
+  <node if="$(arg record)" pkg="rosbag" type="record" name="openvins_capture" output="screen"
+        args="--lz4 --duration=$(arg record_seconds) -o $(dirname)/../output/openvins/localization-test
+              /oak/left/image_rect /oak/right/image_rect /oak/left/camera_info /oak/right/camera_info /oak/imu/data
+              /ov_msckf/poseimu /ov_msckf/odomimu /ov_msckf/localization_fault /ov_msckf/loop_feats
+              /ov_msckf/session /ov_msckf/restart_session /ov_msckf/fault_session
+              /tf /tf_static /localization/camera_pose /localization/status /localization/visual_quality"/>
+</launch>
