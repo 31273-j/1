@@ -23,6 +23,7 @@ class SitlLink:
         self.ekf_flags = 0
         self.notice = ""
         self.acks = {}
+        self.yaw_rate = 0.0
         self.last_heartbeat = self.last_request = float("-inf")
 
     def write(self, data):
@@ -105,4 +106,4 @@ class SitlLink:
                 mav.POSITION_TARGET_TYPEMASK_YAW_IGNORE)
         self.codec.set_position_target_local_ned_send(int(now * 1000) & 0xffffffff, self.system, 1,
                                                        mav.MAV_FRAME_BODY_NED, mask, 0, 0, 0,
-                                                       forward, right, down, 0, 0, 0, 0, 0)
+                                                       forward, right, down, 0, 0, 0, 0, self.yaw_rate)

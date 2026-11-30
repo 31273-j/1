@@ -9,8 +9,8 @@ grid_map:
   frame_id: global
   # 台架复测使用 12.5 厘米体素，使水平 25 厘米障碍膨胀正好占两格。
   resolution: 0.125
-  map_size_x: 14.0
-  map_size_y: 14.0
+  map_size_x: 80.0
+  map_size_y: 80.0
   map_size_z: 6.0
   ground_height: -2.0
   local_update_range_x: 5.0
@@ -19,8 +19,8 @@ grid_map:
   obstacles_inflation: 0.25
   skip_pixel: 2
 manager:
-  max_vel: 0.6
-  max_acc: 0.6
+  max_vel: 1.2
+  max_acc: 1.0
   max_jerk: 4.0
   control_points_distance: 0.25
   feasibility_tolerance: 0.05
@@ -31,5 +31,5 @@ optimization:
   lambda_feasibility: 0.1
   lambda_fitness: 1.0
   dist0: 0.5
-  max_vel: 0.6
-  max_acc: 0.6
+  max_vel: 1.2
+  max_acc: 1.0

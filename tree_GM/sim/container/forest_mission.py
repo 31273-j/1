@@ -141,7 +141,7 @@ class Navigation:
         if np.linalg.norm(current - position) > 0.45:
             return None
         velocity = (target - current) / max(0.001, ahead - now) + (current - position)
-        velocity *= min(1., 0.6 / max(np.linalg.norm(velocity), 1e-8))
+        velocity *= min(1., 1.2 / max(np.linalg.norm(velocity), 1e-8))
         x, y, z = velocity
         c, s = math.cos(yaw), math.sin(yaw)
         return c*x + s*y, s*x - c*y, -z
