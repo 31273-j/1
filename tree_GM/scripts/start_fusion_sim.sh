@@ -39,7 +39,15 @@ case "$mode" in
     if [[ "$mode" == fusion ]]; then options+=(world:=false); fi
     mkdir -p "$ROS_LOG_DIR"
     if [[ "$mode" != fusion ]]; then
-      python3 "$project_root/sim/forest/prepare_world.py" "$sim_dir/forest.world"
+      view_options=()
+      # 模型起点与观察视角使用同一个参数，避免从林中起飞却仍看着旧原点。
+      for option in "$@"; do
+        case "$option" in
+          forest_passage:=true|forest_passage:=True|forest_passage:=1) view_options=(--forest-passage) ;;
+          forest_passage:=false|forest_passage:=False|forest_passage:=0) view_options=() ;;
+        esac
+      done
+      python3 "$project_root/sim/forest/prepare_world.py" "$sim_dir/forest.world" "${view_options[@]}"
       options+=("world_file:=$sim_dir/forest.world")
     fi
     exec roslaunch --port 11321 "$project_root/launch/fusion_sim.launch" "${options[@]}" "$@"
