@@ -1,0 +1,28 @@
+<launch>
+  <!-- 实时双杆台架。坐标必须来自仍在运行的同一次 OpenVINS 定位。 -->
+  <arg name="goal_x"/>
+  <arg name="goal_y"/>
+  <arg name="goal_z"/>
+
+  <!-- 复用候选版规划节点及实时点云、里程计话题，只覆盖单终点试验的参数。 -->
+  <include file="$(dirname)/ego_global_cloud.launch">
+    <arg name="cloud_topic" value="/candidate/cloud_global"/>
+    <arg name="obstacles_inflation" value="0.25"/>
+  </include>
+  <group ns="candidate_ego">
+    <param name="grid_map/resolution" value="0.05" type="double"/>
+    <param name="fsm/flight_type" value="2" type="int"/>
+    <param name="fsm/waypoint_num" value="1" type="int"/>
+    <param name="fsm/waypoint0_x" value="$(arg goal_x)" type="double"/>
+    <param name="fsm/waypoint0_y" value="$(arg goal_y)" type="double"/>
+    <param name="fsm/waypoint0_z" value="$(arg goal_z)" type="double"/>
+  </group>
+
+  <include file="$(dirname)/candidate_rviz.launch">
+    <arg name="planning" value="true"/>
+    <arg name="rviz_config" value="$(dirname)/../config/candidate_full.rviz"/>
+  </include>
+  <!-- 只记录本轮小体量的规划样条和实际里程计，以便核对实时路线；不重复录点云和图像。 -->
+  <node pkg="rosbag" type="record" name="gate_live_route_record" output="screen"
+        args="--lz4 --duration=60 -o '$(dirname)/../output/diagnosis/gate_live_one_goal' /candidate/bspline /ov_msckf/odomimu"/>
+</launch>

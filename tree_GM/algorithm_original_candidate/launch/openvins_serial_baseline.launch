@@ -1,0 +1,18 @@
+<launch>
+  <!-- 官方串行入口直接读取原始 rosbag；输出目录由调用者为每次运行单独创建。 -->
+  <arg name="bag" default="/home/nvidia/tree_GM/output/openvins/localization-test_2026-11-22-19-55-14.bag"/>
+  <arg name="output_dir"/>
+  <node pkg="ov_msckf" type="ros1_serial_msckf" name="candidate_serial_msckf"
+        output="screen" required="true" clear_params="true">
+    <param name="config_path" value="$(dirname)/../config/openvins/estimator_config.yaml"/>
+    <param name="path_bag" value="$(arg bag)"/>
+    <param name="bag_start" value="0.0"/>
+    <param name="bag_durr" value="-1.0"/>
+    <param name="save_total_state" value="true"/>
+    <param name="filepath_est" value="$(arg output_dir)/state_estimate.txt"/>
+    <param name="filepath_std" value="$(arg output_dir)/state_deviation.txt"/>
+    <param name="record_timing_filepath" value="$(arg output_dir)/timing.txt"/>
+    <param name="publish_global_to_imu_tf" value="false"/>
+    <param name="publish_calibration_tf" value="false"/>
+  </node>
+</launch>

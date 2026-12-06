@@ -1,0 +1,59 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ''
+  Displays:
+    - Class: rviz/Grid
+      Name: Ground grid
+      Enabled: true
+      Value: true
+      Cell Size: 1
+      Plane Cell Count: 20
+      Reference Frame: <Fixed Frame>
+    - Class: rviz/Path
+      Name: OpenVINS IMU trajectory
+      Enabled: true
+      Value: true
+      Topic: /ov_msckf/pathimu
+      Color: 80; 170; 255
+      Alpha: 1
+      Line Style: Lines
+      Line Width: 0.04
+      Pose Style: None
+      Buffer Length: 1
+    - Class: rviz/PointCloud2
+      Name: OpenVINS tracked 3D points
+      Enabled: true
+      Value: true
+      Topic: /ov_msckf/points_msckf
+      Position Transformer: XYZ
+      Color Transformer: FlatColor
+      Color: 255; 205; 90
+      Style: Points
+      Size (Pixels): 3
+      Alpha: 1
+      Queue Size: 2
+      Use Fixed Frame: true
+  Enabled: true
+  Global Options:
+    Fixed Frame: global
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 10
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Pitch: 0.7
+      Yaw: 0.7
+    Saved: ~

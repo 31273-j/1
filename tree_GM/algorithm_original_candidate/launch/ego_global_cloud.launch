@@ -1,0 +1,20 @@
+<launch>
+  <!-- 必须提供已变换到 global 的 PointCloud2；原版不会按 frame_id 自动变换点云。 -->
+  <arg name="cloud_topic"/>
+  <arg name="odom_topic" default="/ov_msckf/odomimu"/>
+  <arg name="goal_topic" default="/candidate/goal"/>
+  <!-- 必须由操作者按机体外包络与余量确定，不能把台架 0.25 米当作实测尺寸。 -->
+  <arg name="obstacles_inflation"/>
+  <node pkg="ego_planner" type="ego_planner_node" name="candidate_ego" output="screen" clear_params="true" required="true">
+    <rosparam command="load" file="$(dirname)/../config/ego_cloud.yaml"/>
+    <param name="grid_map/obstacles_inflation" value="$(arg obstacles_inflation)" type="double"/>
+    <param name="grid_map/pose_type" value="1"/>
+    <remap from="/odom_world" to="$(arg odom_topic)"/>
+    <remap from="/grid_map/odom" to="$(arg odom_topic)"/>
+    <remap from="/grid_map/cloud" to="$(arg cloud_topic)"/>
+    <remap from="/grid_map/depth" to="/candidate/unused_depth"/>
+    <remap from="/grid_map/pose" to="/candidate/unused_pose"/>
+    <remap from="/waypoint_generator/waypoints" to="$(arg goal_topic)"/>
+    <remap from="/planning/bspline" to="/candidate/bspline"/>
+  </node>
+</launch>

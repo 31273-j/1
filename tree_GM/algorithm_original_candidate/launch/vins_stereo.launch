@@ -1,0 +1,5 @@
+<launch>
+  <!-- 旧双目入口单独保留，沿用原配置 imu=0，不与 OpenVINS 同时运行。 -->
+  <node pkg="vins" type="vins_node" name="vins_estimator" output="screen" required="true"
+        args="$(dirname)/../config/vins_fusion/oak_stereo.yaml"/>
+</launch>

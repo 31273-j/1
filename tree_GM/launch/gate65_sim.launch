@@ -1,0 +1,11 @@
+<launch>
+  <!-- Windows/WSL 的静态双杆诊断。复用仓库已有的深度、视觉定位、目标及 RViz 入口。 -->
+  <include file="$(dirname)/fusion_sim.launch">
+    <arg name="world_file" value="$(dirname)/../sim/two_poles_65cm.world"/>
+    <arg name="forest_passage" value="false"/>
+    <arg name="auto_goal" value="true"/>
+    <arg name="rviz" value="true"/>
+  </include>
+  <!-- 只覆盖此次仿真的规划器参数。传感器的估计位姿和点云仍由原启动链提供。 -->
+  <param name="/fusion/planner/grid_map/obstacles_inflation" value="0.45" type="double"/>
+</launch>

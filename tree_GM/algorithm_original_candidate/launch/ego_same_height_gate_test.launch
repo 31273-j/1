@@ -1,0 +1,42 @@
+<launch>
+  <!-- 航点来自本次 OpenVINS 的 global 坐标系。保持同一次定位会话，测试规划单独发布。 -->
+  <!-- 双杆台架专用。两项可独立覆盖，以便同一输入下对比网格和膨胀。 -->
+  <arg name="resolution" default="0.05"/>
+  <arg name="obstacles_inflation" default="0.25"/>
+  <arg name="rod_replay" default="false"/>
+  <!-- 仅在独立回放 master 上启用。只重放测得的点云和里程计，保存本次新算的样条。 -->
+  <group if="$(arg rod_replay)">
+    <param name="/use_sim_time" value="true"/>
+    <node pkg="rosbag" type="record" name="gate_spline_recorder"
+          args="-o $(dirname)/../output/diagnosis/gate-r$(arg resolution)-i$(arg obstacles_inflation) /candidate_gate_test/bspline"/>
+    <node pkg="rosbag" type="play" name="gate_input_replay" required="true"
+          args="--clock --delay=2 --wait-for-subscribers --prefix=/gate_replay $(dirname)/../../output/avoidance/rod-depth-ab_2026-11-25-16-12-01.bag --topics /fusion/cloud /localization/validated_odom"/>
+  </group>
+  <node pkg="ego_planner" type="ego_planner_node" name="candidate_gate_test" output="screen" clear_params="true" required="true">
+    <rosparam command="load" file="$(dirname)/../config/ego_cloud.yaml"/>
+    <param name="grid_map/resolution" value="$(arg resolution)" type="double"/>
+    <param name="grid_map/obstacles_inflation" value="$(arg obstacles_inflation)" type="double"/>
+    <param name="grid_map/pose_type" value="1"/>
+
+    <!-- 原版预设航点模式。先到杆缝中心，再沿缝的法向前进 0.30 米。 -->
+    <param name="fsm/flight_type" value="2" type="int"/>
+    <param name="fsm/waypoint_num" value="2" type="int"/>
+    <!-- 旧录包有独立的 global 原点。使用当时实测的杆缝中心、杆后目标和起点高度。 -->
+    <param name="fsm/waypoint0_x" value="$(eval 1.25855029 if arg('rod_replay') else 0.700)" type="double"/>
+    <param name="fsm/waypoint0_y" value="$(eval 0.10560270 if arg('rod_replay') else -0.084)" type="double"/>
+    <param name="fsm/waypoint0_z" value="$(eval 0.02418857 if arg('rod_replay') else -0.006)" type="double"/>
+    <param name="fsm/waypoint1_x" value="$(eval 1.61105758 if arg('rod_replay') else 0.982)" type="double"/>
+    <param name="fsm/waypoint1_y" value="$(eval 0.11828745 if arg('rod_replay') else -0.187)" type="double"/>
+    <param name="fsm/waypoint1_z" value="$(eval 0.02418857 if arg('rod_replay') else -0.006)" type="double"/>
+    <remap from="/odom_world" to="$(eval '/gate_replay/localization/validated_odom' if arg('rod_replay') else '/ov_msckf/odomimu')"/>
+    <remap from="/grid_map/odom" to="$(eval '/gate_replay/localization/validated_odom' if arg('rod_replay') else '/ov_msckf/odomimu')"/>
+    <remap from="/grid_map/cloud" to="$(eval '/gate_replay/fusion/cloud' if arg('rod_replay') else '/candidate/cloud_global')"/>
+    <remap from="/grid_map/depth" to="/candidate_gate_test/unused_depth"/>
+    <remap from="/grid_map/pose" to="/candidate_gate_test/unused_pose"/>
+    <remap from="/grid_map/occupancy" to="/candidate_gate_test/occupancy"/>
+    <remap from="/grid_map/occupancy_inflate" to="/candidate_gate_test/occupancy_inflate"/>
+    <remap from="/grid_map/unknown" to="/candidate_gate_test/unknown"/>
+    <remap from="/planning/bspline" to="/candidate_gate_test/bspline"/>
+    <remap from="/planning/data_display" to="/candidate_gate_test/data_display"/>
+  </node>
+</launch>

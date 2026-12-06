@@ -1,0 +1,29 @@
+<launch>
+  <!-- 在独立 ROS master 中使用。参数必填，按实测机体外包络与余量确定。 -->
+  <arg name="obstacles_inflation"/>
+  <arg name="planning" default="false"/>
+  <arg name="depth_frame" default="oak_right_camera_optical_frame"/>
+  <param name="/use_sim_time" value="false"/>
+  <group>
+    <!-- 驱动 TF 留在独立话题，候选 global 树由 OpenVINS 标定定义。
+         图像和 IMU 原始数据仍从原话题发布，不改传感器消息。 -->
+    <remap from="/tf" to="/candidate/driver_tf"/>
+    <remap from="/tf_static" to="/candidate/driver_tf_static"/>
+    <include file="$(find depthai_ros_driver)/launch/camera.launch">
+      <arg name="camera_model" value="OAK-D-PRO"/>
+      <arg name="rectify_rgb" value="false"/>
+      <arg name="params_file" value="$(dirname)/../config/oak_depth.yaml"/>
+    </include>
+  </group>
+  <include file="$(dirname)/openvins_oak.launch">
+    <arg name="camera" value="false"/>
+  </include>
+  <include file="$(dirname)/depth_to_global.launch">
+    <arg name="depth_frame" value="$(arg depth_frame)"/>
+  </include>
+  <!-- 即使先只检查定位点云，也要求填写尺寸，避免正式启用规划时误用台架尺寸。 -->
+  <include if="$(arg planning)" file="$(dirname)/ego_global_cloud.launch">
+    <arg name="cloud_topic" value="/candidate/cloud_global"/>
+    <arg name="obstacles_inflation" value="$(arg obstacles_inflation)"/>
+  </include>
+</launch>

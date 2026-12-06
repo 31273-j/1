@@ -1,0 +1,22 @@
+<launch><param name="/use_sim_time" value="false" /><node pkg="ego_planner" type="ego_planner_node" name="candidate_gate_test" required="true" output="screen">
+    <rosparam command="load" file="/home/nvidia/tree_GM/algorithm_original_candidate/config/ego_cloud.yaml" />
+    <param name="grid_map/resolution" value="0.05" />
+    <param name="grid_map/obstacles_inflation" value="0.25" />
+    <param name="grid_map/pose_type" value="1" />
+    <param name="fsm/flight_type" value="2" />
+    <param name="fsm/waypoint_num" value="2" />
+    <param name="fsm/waypoint0_x" value="2.516665941" />
+    <param name="fsm/waypoint0_y" value="-2.582387827" />
+    <param name="fsm/waypoint0_z" value="0.048435231" />
+    <param name="fsm/waypoint1_x" value="2.815737720" />
+    <param name="fsm/waypoint1_y" value="-2.605968995" />
+    <param name="fsm/waypoint1_z" value="0.048435231" />
+    <remap from="/grid_map/odom" to="/gate65_input/ov_msckf/odomimu" />
+    <remap from="/grid_map/cloud" to="/gate65_input/candidate/cloud_global" />
+    <remap from="/odom_world" to="/gate65_start/ov_msckf/odomimu" />
+    <remap from="/grid_map/occupancy_inflate" to="/gate65/inflated" />
+    <remap from="/planning/bspline" to="/gate65/bspline" />
+  </node>
+
+  
+  </launch>

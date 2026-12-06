@@ -1,0 +1,39 @@
+<launch>
+  <!-- 两段台架录包共用红外关闭时在过杆高度测得的①、②内沿中点。点云和里程计均取自各自原始录包。 -->
+  <arg name="scene"/>
+  <arg name="outdir"/>
+  <arg name="bag" value="$(dirname)/$(arg scene).bag"/>
+  <arg name="result" value="$(arg outdir)/$(arg scene)"/>
+  <param name="/use_sim_time" value="false"/>
+  <node pkg="ego_planner" type="ego_planner_node" name="candidate_gate_test" required="true" output="screen">
+    <rosparam command="load" file="$(dirname)/../../../../config/ego_cloud.yaml"/>
+    <param name="grid_map/resolution" value="0.05"/>
+    <param name="grid_map/obstacles_inflation" value="0.25"/>
+    <param name="grid_map/pose_type" value="1"/>
+    <param name="fsm/flight_type" value="2"/>
+    <param name="fsm/waypoint_num" value="2"/>
+    <param name="fsm/waypoint0_x" value="2.014822"/>
+    <param name="fsm/waypoint0_y" value="0.279104"/>
+    <param name="fsm/waypoint0_z" value="0.142623"/>
+    <param name="fsm/waypoint1_x" value="2.314537"/>
+    <param name="fsm/waypoint1_y" value="0.292164"/>
+    <param name="fsm/waypoint1_z" value="0.142623"/>
+    <remap from="/grid_map/odom" to="/gate65_input/ov_msckf/odomimu"/>
+    <remap from="/grid_map/cloud" to="/gate65_input/candidate/cloud_global"/>
+    <remap from="/odom_world" to="/gate65_start/ov_msckf/odomimu"/>
+    <remap from="/grid_map/occupancy_inflate" to="/gate65/inflated"/>
+    <remap from="/planning/bspline" to="/gate65/bspline"/>
+  </node>
+
+  <!-- 先送入录到的建图输入。原版发布非空膨胀地图后，再将同一录包的里程计送到规划起点输入。 -->
+  <node pkg="rosbag" type="play" name="gate65_replay_input" output="screen"
+        args="--wait-for-subscribers --delay=1 --prefix=/gate65_input $(arg bag) --topics /candidate/cloud_global /ov_msckf/odomimu"
+        launch-prefix="bash -ec '&quot;$@&quot;;
+          timeout 45s rostopic echo -n 1 --noarr --filter &quot;m.width &gt; 0&quot; /gate65/inflated &gt; &quot;$(arg result)-map.yaml&quot;;
+          exec rosbag play --wait-for-subscribers --delay=1 --prefix=/gate65_start &quot;$(arg bag)&quot; --topics /ov_msckf/odomimu' replay"/>
+
+  <!-- 保存原版发布的第一条样条，包括全部控制点和节点向量。每次回放单独保存。 -->
+  <node pkg="rostopic" type="rostopic" name="gate65_save_spline" required="true" output="screen"
+        args="echo -n 1 /gate65/bspline"
+        launch-prefix="bash -ec 'exec timeout 90s &quot;$@&quot; &gt; &quot;$(arg result)-spline.yaml&quot;' capture"/>
+</launch>

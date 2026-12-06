@@ -1,0 +1,8 @@
+/output/
+*/build*/
+*/devel*/
+*/install*/
+/dependencies/opencv-4.2/
+*.bag
+*.bag.active
+__pycache__/

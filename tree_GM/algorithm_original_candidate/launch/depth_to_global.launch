@@ -1,0 +1,32 @@
+<launch>
+  <arg name="depth_topic" default="/oak/stereo/image_raw"/>
+  <arg name="camera_info_topic" default="/oak/stereo/camera_info"/>
+  <arg name="depth_frame" default="oak_right_camera_optical_frame"/>
+  <!-- 仅适用于当前右目矫正深度：现有 cam1 标定对应同一投影。
+       必须与 driver TF 隔离一起使用，不能与原驱动树同时给该子帧设置父帧。
+       如果实时深度帧/投影与保存记录不同，须重新确认此映射，不能直接套用。 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="candidate_rectified_depth_frame"
+        args="0 0 0 0 0 0 1 cam1 $(arg depth_frame)"/>
+  <node pkg="nodelet" type="nodelet" name="candidate_cloud_manager" args="manager" output="screen"/>
+  <node pkg="nodelet" type="nodelet" name="candidate_depth_xyz"
+        args="load depth_image_proc/point_cloud_xyz candidate_cloud_manager" output="screen">
+    <param name="queue_size" value="5"/>
+    <remap from="image_rect" to="$(arg depth_topic)"/>
+    <remap from="camera_info" to="$(arg camera_info_topic)"/>
+    <remap from="points" to="/candidate/cloud_camera"/>
+  </node>
+  <!-- 标准 PassThrough 在相机坐标中按深度范围筛选，再按采集时间 TF 转到 global。
+       这是硬件输入适配；不增加路线复核、定位门控或规划策略。 -->
+  <node pkg="nodelet" type="nodelet" name="candidate_cloud_global"
+        args="load pcl/PassThrough candidate_cloud_manager" output="screen">
+    <remap from="~input" to="/candidate/cloud_camera"/>
+    <remap from="~output" to="/candidate/cloud_global"/>
+    <param name="filter_field_name" value="z"/>
+    <param name="filter_limit_min" value="0.22"/>
+    <param name="filter_limit_max" value="6.0"/>
+    <param name="keep_organized" value="false"/>
+    <param name="filter_limit_negative" value="false"/>
+    <param name="output_frame" value="global"/>
+    <param name="max_queue_size" value="5"/>
+  </node>
+</launch>

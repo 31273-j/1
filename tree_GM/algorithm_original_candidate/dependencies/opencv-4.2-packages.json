@@ -1,0 +1,212 @@
+[
+  {
+    "file": "libopencv-calib3d-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "4d9a27f6e05e5f137a2ec0195030525eabd520d8c76f4c5fdf943804a07e4b0b",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-calib3d4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "dec61d7334aca5c40fd39ea92e4badf611e7f3cf39a3b6ba8a40286665c3976a",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-contrib-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "9a9d9e3bb3c8e94e5e25ea972e403016a5ee2166803dc92c893336cb00236ec8",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-contrib4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "55d540a3006d0ed550e7b8380097b06522ec14ea1c185fedfb174b16ee7e1787",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-core-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "26d59bcad58c884eb42500b931d6fb3ee131e4a86a3b23735d2860592a39ee08",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-core4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "98f07144f4556f41c4090908c05a086f5aa44ee835ac9726690cdd4b75363a3b",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "7b961ae788eade63206e0c3bd3ba2c9e766784fb4026b08ff81ecc9ae5527fde",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-dnn-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "4226d5ae88ee43b7bbfd645dca3f0354fb886046e0a97471ad744001aa7cee8f",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-dnn4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "4fd6eaec465328d2843450931f24081638280a3ffcd24bee01be94d928ff592a",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-features2d-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "65e2112d66ae0ca636d79d16d7385fac5bb03af1c24cbe1b0f82617c8f221169",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-features2d4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "270558c25577dc6241550fe1ba64e11b6f4943fbbb76c14ede723ab1986d5513",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-flann-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "3d108aad8fe7825c07d4186b73f08f38b6b8a1cb8b8a97e366e7d0d4c02fae70",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-flann4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "e0b3ca3a9309b6a5532bb76c40f5c7c8251fdcbd675b646bef9330023f6ae8c7",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-highgui-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "d56f97c8969dc2f459336961661a1d3e703fc8e2f158444fe2b01b655f63737a",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-highgui4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "5ad9a9a88f303c432e36bc2b5c95f031bff25d3b592abff01f1c25685678a0ac",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-imgcodecs-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "177ce14c59e7de5d2d5cc9dfb6c5bd12e03c4c0f068f514813386e92477994a1",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-imgcodecs4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "ef5cdb710a81e09e3db47810e6ac1a6954c434adad6f247070c6af2bbc00e878",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-imgproc-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "cd8423994e394603c6d74c81edfc39a2fa1224951c1af3bb52e0b9dafda2abab",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-imgproc4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "7eee1e2aa7e662b1c8ffacf9114ba1c45433222c8d68d1c99ac28529a63ec672",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-ml-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "332f9c01ead8905f731213b33b2a6d3519ca6b53bcf06c560c7ab768a248feb6",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-ml4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "16ad5390c072e4fe476cfd6b78423cc990f384d8d262b3499e2f5b3c08e1e1cb",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-objdetect-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "7fbb331296c1d736a379160f7ad3a4aa4fb1c50def7f8b8c56094f4f5f24315d",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-objdetect4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "6017107979ecfff2ce13e10209c40764f2e68056b636a366199ba04823e226c0",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-photo-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "725c9edf064ac3f740d4a1d8e7d74ed616294f9252a2d7b4611df1fe2e44f859",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-photo4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "bcc2a89efd03792e87b53b342b335d01954d882312315ee0246b275d5b9d1484",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-shape-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "3b0457e44891d08d53fc85f02b193ca06255e3c9dd90b0482aa225ca45b10f00",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-shape4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "eb1473e31cb5c32eaa81f24700a44e8fd5230690fc86bb03db170661b856a9da",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-stitching-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "7ab4f477a3d7e5a409513b2b32d94e0acc0f32daa99619b753d3cc473a699135",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-stitching4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "c0006f466b365af3e0794c919808e15dd717d03d44b29d6ee42d545dd5c62b5b",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-superres-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "f5002b5fee83bd09755069ec22f05fe53365e9ecc8246c38c2b5a23ac72a7cc0",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-superres4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "8013ad020f977998cb7ae2270feae98b1cba1eef089034dd84d17af443630576",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-ts-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "236656872350aea0faf354467cd92877446291713fe210c0fc115b1930eddcc4",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-video-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "9a05ab480d3f93fe0cd3b33b52b976dbc684d3fb9dde1a348d7d1bb98c6516d6",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-video4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "a7c3bb165f1ed836ec7f9fc9c5d979a287a7fdbab8466ba31e09a556908f8ad7",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-videoio-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "b18be3ea4578ac3bdd964b0c553591ed6d6d7ecab5c5a58467fe188628b574b7",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-videoio4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "9dba95ec20af5b5e8e679b859a5b4c839b33e09aaab2d17becca7811f6ab486f",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-videostab-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "f70a1963e268e87748e4d02c315116b5bf9e681cd6be9dc96445a32934320131",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-videostab4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "a4f0fd8a768436a2736654ed3785d71f03ada627e7667193bc48858de8898cc5",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-viz-dev_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "c235facc7a6902c70bc74c406c52ecead96a01560cd988410b211a5fd59a83e4",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv-viz4.2_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "68e2d03aff42875595a6cf5e18c345dce73a665c6a996ca004489237f20c45a2",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  },
+  {
+    "file": "libopencv4.2-java_4.2.0+dfsg-5_all.deb",
+    "sha256": "196e7bbd27b1076c5b7a377eeccfa6db2467032b5a2f5d302880f00c54211031",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: all"
+  },
+  {
+    "file": "libopencv4.2-jni_4.2.0+dfsg-5_arm64.deb",
+    "sha256": "691d8e284e516a9563843f16a1a95284f3712e4612b85b661e88f949d8b58e8b",
+    "metadata": "Version: 4.2.0+dfsg-5\nArchitecture: arm64"
+  }
+]

@@ -1,0 +1,19 @@
+<launch>
+  <!-- 按含桨叶和机械臂的实测外廓设置避障膨胀距离，供台架验证。 -->
+  <arg name="obstacles_inflation" default="0.45"/>
+  <include file="$(dirname)/fusion_standard.launch">
+    <arg name="planning" value="true"/>
+    <arg name="obstacles_inflation" value="$(arg obstacles_inflation)"/>
+  </include>
+  <!-- 上游 waypoint_generator 将 RViz 的 PoseStamped 目标转为原版 EGO 所需的 Path。 -->
+  <node pkg="waypoint_generator" type="waypoint_generator" name="candidate_waypoint_generator" output="screen">
+    <param name="waypoint_type" value="manual-lonely-waypoint"/>
+    <remap from="~odom" to="/ov_msckf/odomimu"/>
+    <remap from="~goal" to="/move_base_simple/goal"/>
+    <remap from="~waypoints" to="/candidate/goal"/>
+  </node>
+  <include file="$(dirname)/candidate_rviz.launch">
+    <arg name="planning" value="true"/>
+    <arg name="rviz_config" value="$(dirname)/../config/candidate_full.rviz"/>
+  </include>
+</launch>

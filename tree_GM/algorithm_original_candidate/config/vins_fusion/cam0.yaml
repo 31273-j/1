@@ -1,0 +1,15 @@
+%YAML:1.0
+model_type: PINHOLE
+camera_name: oak_rect_0
+image_width: 640
+image_height: 400
+distortion_parameters:
+   k1: 0.0
+   k2: 0.0
+   p1: 0.0
+   p2: 0.0
+projection_parameters:
+   fx: 398.0294494628906
+   fy: 398.0506591796875
+   cx: 312.9879150390625
+   cy: 200.18228149414062

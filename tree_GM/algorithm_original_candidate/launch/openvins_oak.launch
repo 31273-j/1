@@ -1,0 +1,14 @@
+<launch>
+  <arg name="camera" default="true"/>
+  <!-- 仅使用原版节点及其支持的配置；必须先编译并加载候选工作空间。 -->
+  <include if="$(arg camera)" file="$(find depthai_ros_driver)/launch/camera.launch">
+    <arg name="camera_model" value="OAK-D-PRO"/>
+    <arg name="rectify_rgb" value="false"/>
+    <arg name="params_file" value="$(dirname)/../config/oak_openvins.yaml"/>
+  </include>
+  <node pkg="ov_msckf" type="run_subscribe_msckf" name="ov_msckf" output="screen" clear_params="true" required="true">
+    <param name="config_path" value="$(dirname)/../config/openvins/estimator_config.yaml"/>
+    <param name="publish_global_to_imu_tf" value="true"/>
+    <param name="publish_calibration_tf" value="true"/>
+  </node>
+</launch>

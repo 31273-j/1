@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="two_poles_65cm">
+    <gravity>0 0 -9.80665</gravity>
+    <physics name="ode" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene><ambient>0.55 0.55 0.55 1</ambient><background>0.55 0.64 0.72 1</background><shadows>true</shadows></scene>
+    <light name="daylight" type="directional">
+      <pose>0 0 8 0 0 0</pose><cast_shadows>true</cast_shadows>
+      <diffuse>0.9 0.9 0.9 1</diffuse><specular>0.12 0.12 0.12 1</specular>
+      <direction>0.35 -0.25 -1</direction>
+    </light>
+    <gui><camera name="overview"><pose>-3.6 -3.2 2.45 0 0.29 0.56</pose></camera></gui>
+
+    <model name="floor">
+      <static>true</static>
+      <pose>2 0 -0.05 0 0 0</pose>
+      <link name="fixed">
+        <collision name="solid"><geometry><box><size>16 12 0.1</size></box></geometry></collision>
+        <visual name="surface"><geometry><box><size>16 12 0.1</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodFloor</name></script></material></visual>
+      </link>
+    </model>
+
+    <!-- 两杆同处 x=2 m，中心相距 0.68 m，各减一根杆的半径后净距为 0.65 m。 -->
+    <model name="left_pole">
+      <static>true</static>
+      <pose>2 0.340 0.9 0 0 0</pose>
+      <link name="fixed">
+        <collision name="solid"><geometry><cylinder><radius>.015</radius><length>1.8</length></cylinder></geometry></collision>
+        <visual name="surface"><geometry><cylinder><radius>.015</radius><length>1.8</length></cylinder></geometry><material><ambient>1.0 0.52 0.05 1</ambient><diffuse>1.0 0.52 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="right_pole">
+      <static>true</static>
+      <pose>2 -0.340 0.9 0 0 0</pose>
+      <link name="fixed">
+        <collision name="solid"><geometry><cylinder><radius>.015</radius><length>1.8</length></cylinder></geometry></collision>
+        <visual name="surface"><geometry><cylinder><radius>.015</radius><length>1.8</length></cylinder></geometry><material><ambient>1.0 0.52 0.05 1</ambient><diffuse>1.0 0.52 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="box_behind_gate">
+      <static>true</static>
+      <pose>3.1 0 0.225 0 0 0</pose>
+      <link name="fixed">
+        <collision name="solid"><geometry><box><size>0.48 0.56 0.45</size></box></geometry></collision>
+        <visual name="surface"><geometry><box><size>0.48 0.56 0.45</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodFloor</name></script></material></visual>
+      </link>
+    </model>
+    <!-- 背景纹理和不对称色块给双目定位提供静止的角点。 -->
+    <model name="back_wall">
+      <static>true</static>
+      <pose>5.5 0 1.35 0 0 0</pose>
+      <link name="fixed">
+        <collision name="solid"><geometry><box><size>0.10 6.0 2.7</size></box></geometry></collision>
+        <visual name="surface"><geometry><box><size>0.10 6.0 2.7</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Bricks</name></script></material></visual>
+        <visual name="panel_0"><pose>-0.056 -1.8 0.8 0 0 0</pose><geometry><box><size>0.01 0.38 0.22</size></box></geometry><material><ambient>0.92 0.84 0.59 1</ambient><diffuse>0.92 0.84 0.59 1</diffuse></material></visual>
+        <visual name="panel_1"><pose>-0.056 -0.95 -0.25 0 0 0</pose><geometry><box><size>0.01 0.25 0.45</size></box></geometry><material><ambient>0.12 0.23 0.41 1</ambient><diffuse>0.12 0.23 0.41 1</diffuse></material></visual>
+        <visual name="panel_2"><pose>-0.056 -0.45 0.43 0 0 0</pose><geometry><box><size>0.01 0.4 0.2</size></box></geometry><material><ambient>0.92 0.84 0.59 1</ambient><diffuse>0.92 0.84 0.59 1</diffuse></material></visual>
+        <visual name="panel_3"><pose>-0.056 0.24 -0.67 0 0 0</pose><geometry><box><size>0.01 0.26 0.29</size></box></geometry><material><ambient>0.12 0.23 0.41 1</ambient><diffuse>0.12 0.23 0.41 1</diffuse></material></visual>
+        <visual name="panel_4"><pose>-0.056 0.52 0.28 0 0 0</pose><geometry><box><size>0.01 0.42 0.36</size></box></geometry><material><ambient>0.92 0.84 0.59 1</ambient><diffuse>0.92 0.84 0.59 1</diffuse></material></visual>
+        <visual name="panel_5"><pose>-0.056 1.52 -0.26 0 0 0</pose><geometry><box><size>0.01 0.23 0.38</size></box></geometry><material><ambient>0.12 0.23 0.41 1</ambient><diffuse>0.12 0.23 0.41 1</diffuse></material></visual>
+        <visual name="panel_6"><pose>-0.056 2.13 0.62 0 0 0</pose><geometry><box><size>0.01 0.52 0.21</size></box></geometry><material><ambient>0.92 0.84 0.59 1</ambient><diffuse>0.92 0.84 0.59 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="left_wall">
+      <static>true</static>
+      <pose>2 3 1.35 0 0 0</pose>
+      <link name="fixed">
+        <collision name="solid"><geometry><box><size>7.1 0.1 2.7</size></box></geometry></collision>
+        <visual name="surface"><geometry><box><size>7.1 0.1 2.7</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Bricks</name></script></material></visual>
+      </link>
+    </model>
+
+    <!-- 室内测试场地的侧墙提供远处回波；无回波的像素仍由原算法按未知区域处理。 -->
+    <model name="right_wall">
+      <static>true</static>
+      <pose>2 -3 1.35 0 0 0</pose>
+      <link name="fixed">
+        <collision name="solid"><geometry><box><size>7.1 0.1 2.7</size></box></geometry></collision>
+        <visual name="surface"><geometry><box><size>7.1 0.1 2.7</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Bricks</name></script></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

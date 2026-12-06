@@ -1,0 +1,18 @@
+<launch>
+  <arg name="timing_file"/>
+  <group>
+    <remap from="/tf" to="/candidate/driver_tf"/>
+    <remap from="/tf_static" to="/candidate/driver_tf_static"/>
+    <include file="$(find depthai_ros_driver)/launch/camera.launch">
+      <arg name="camera_model" value="OAK-D-PRO"/>
+      <arg name="rectify_rgb" value="false"/>
+      <arg name="params_file" value="$(dirname)/../lrc-PIPGUm/lrc-5-config.yaml"/>
+    </include>
+  </group>
+  <include file="$(dirname)/../../../../launch/openvins_oak.launch">
+    <arg name="camera" value="false"/>
+  </include>
+  <!-- 本次计时单独保存，保留之前的实测日志。 -->
+  <param name="/ov_msckf/record_timing_filepath" value="$(arg timing_file)"/>
+  <include file="$(dirname)/../../../../launch/depth_to_global.launch"/>
+</launch>

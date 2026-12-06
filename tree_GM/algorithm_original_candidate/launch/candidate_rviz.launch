@@ -1,0 +1,14 @@
+<launch>
+  <!-- 在 Jetson 物理桌面终端启动；选择与定位入口对应的话题配置。 -->
+  <arg name="rviz_config" default="$(dirname)/../config/candidate_localization.rviz"/>
+  <arg name="planning" default="false"/>
+  <group if="$(arg planning)">
+    <!-- 原版 EGO 的标记写死为 world/map，而候选定位与点云使用 global。
+         原版 EGO 直接消费 global 数值，因此仅为这些显示标记建立单位坐标映射。 -->
+    <node pkg="tf2_ros" type="static_transform_publisher" name="candidate_global_to_world"
+          args="0 0 0 0 0 0 1 global world"/>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="candidate_global_to_map"
+          args="0 0 0 0 0 0 1 global map"/>
+  </group>
+  <node pkg="rviz" type="rviz" name="candidate_rviz" args="-d $(arg rviz_config)" output="screen"/>
+</launch>
